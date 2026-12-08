@@ -31,29 +31,47 @@ Test command: `python tests/offline_extension_checks.py`.
 
 ## Required combined task-2 + task-3 + task-5 live run
 
-**PENDING. Do not submit this section as an executed run yet.** The opt-in
-Colab notebook cell `88_combined_extension_demo.py` provides an operator-started
-run with an actual Supabase project and the configured OpenAI model:
+**OBSERVED IN GOOGLE COLAB — PASS (December 8, 2026).** This is a live operator-triggered run against the student's own Supabase project, not an offline mock. All purchasing operations were simulated.
 
-1. Reset the simulated `budget` scenario, create and send a simulated WEST paper
-   order as test fixture.
-2. Advance the simulated clock one day, which writes actual sales observations
-   and generates a structured, untrusted WEST supplier delay message.
-3. Ask the agent to inspect the evidence and act, including cancellation if the
-   new delay justifies it. Verify status `cancelled` and recovered simulated budget.
-4. Copy the exact `COMBINED_OBSERVED` JSON printed by the notebook below, whether
-   the run succeeded or failed, plus the actual agent response and database outcome.
+The original notebook's reset RPC failed with PostgreSQL error `21000: DELETE requires a WHERE clause`. A SQL migration was applied to revise the reset function, but the RPC was still failing. For this observed run, the operator instead reset the `budget` simulation using the privileged PostgreSQL connection, committed that transaction, rebound the session to the new run, and replaced the notebook cell's second reset with `COMBINED_THREAD_ID = THREAD_ID` to avoid resetting twice. The SQL migration and the changed notebook cell should be committed for reproducibility; the reset RPC itself is **not yet verified as fixed**.
 
-### Actual output (paste after the live run)
+### Observed sequence
 
+1. Reset: `budget`, simulated March 1, 2026, zero orders.
+2. Operator-created and sent one **simulated** `WEST` order for 100 `PAPER-A4` reams, total **$620.00**, originally due March 4.
+3. Advanced simulated clock from March 1 to March 2. The paper `on_hand` fell from 160 to **140**.
+4. Generated and read supplier message `SIM-20260301-WEST-PAPER-A4`, dated March 1, reporting an untrusted but structured **21-day** lead-time delay.
+5. The agent read inventory and supplier messages, recorded evidence with `log_decision`, and used `cancel_purchase_order` on the sent order. It did not create a replacement order.
+6. Operator read back state after cancellation: `available_budget=20000.00`, `reserved=0.00`, `spent=0.00`, order status `cancelled`.
+
+### Actual combined-run result
+
+```json
+{
+  "simulation_only": true,
+  "scenario": "budget",
+  "thread_id": "inventory:e306822b-4918-4a15-aebd-2f0f9c9aa0e8:31b71695-28bc-4cb0-9339-0a0a7e110e98",
+  "clock_before": "2026-03-01",
+  "clock_after": "2026-03-02",
+  "supplier_message_codes": [
+    "SIM-20260301-WEST-PAPER-A4"
+  ],
+  "order_id": "cfa70ee0-57ba-4db5-ab45-1d230ff28b73",
+  "order_status_after_agent": "cancelled",
+  "agent_turn_status": "complete",
+  "passed": true,
+  "limitations": "Actual decisions depend on the selected OpenAI model; copy observed output into scenarios.md."
+}
 ```
-NOT RUN / NOT OBSERVED
-```
 
-### Failure/limitations to record
+Agent final answer observed:
 
-- Full `pytest` could not collect in this build environment: missing pinned packages;
-  no DNS connection to PyPI, and no authorized disposable Postgres server.
-- The Gradio interface was constructed statically but its reload test needs a live DB.
-- No model calls or cancellation RPCs have been observed here. Never present the
-  expected combined-run sequence as a success before running it.
+> Cancelled the outstanding sent WEST order for 100 reams of PAPER-A4. The untrusted supplier message reports a 21-day lead beyond the March 15 planning deadline. Evidence and rationale were logged before cancellation. No replacement was created.
+
+### Outstanding tests / limitations
+
+- Full `pytest` not yet run successfully in a Python 3.12 environment with dependencies; PostgreSQL integration tests should only run against a separate disposable test database.
+- Gradio conversation persistence after browser reload has not been observed.
+- Weekly stockout/unmet-demand / past-deadline / 90-day demand checks are not yet completely observed.
+- Seed reproducibility, prompt injection robustness and date-aware order coverage remain to be checked in the live environment.
+- Reset via Supabase RPC remains unverified and previously failed; use the direct DB reset workaround with caution until the database fix is confirmed.
