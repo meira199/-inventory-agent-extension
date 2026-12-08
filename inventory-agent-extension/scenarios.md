@@ -111,3 +111,7 @@ These results come from operator-run Colab output and the agent's transcript. Mi
 - **Check 7, seeded supplier messages — PASS:** Two separate reset-and-order runs generated exactly the same supplier message `SIM-20260301-WEST-PAPER-A4`, with 21-day lead-time override. `Deterministic messages: True`, `Messages generated: True`. Final reset returned `2026-03-01` with `0` orders.
 - **Check 8, Gradio — PARTIAL:** Notebook launched Gradio locally in Colab (`https://localhost:7860/`, iframe). Browser reload and persisted thread/history still **not tested**.
 - **Check 9, automated tests — NOT RUN**.
+
+## Gradio browser reload / conversation persistence — live user verification
+
+**PASS — operator-verified in Google Colab.** The Gradio UI was launched with `share=False`. In analysis mode, the user asked `Show the current inventory date and paper stock.`; the agent replied that the simulated date was March 1, 2026, with 160 reams of `PAPER-A4` on hand and 0 on order. The operator recorded the `Current conversation ID`, refreshed the Gradio page, and confirmed **both** that the previous conversation messages were restored and the thread ID stayed the same. This is a manual browser acceptance check; no automated browser script ran.
