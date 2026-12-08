@@ -92,3 +92,7 @@ This verifies the observed zero floor and shortage recording for this run; sales
 **Partial PASS — observed in live Colab.** Operator advanced the `budget` simulation from March 10 to March 16, one day beyond the March 15 planning deadline. The clock operation returned `Daily sales and due receipts were processed in date order`. Observed final values: `clock_date=2026-03-16`, `deadline=2026-03-15`, all inventory on-hand balances nonnegative, and **128** records in `recent_unmet` (count of unmet-demand event rows, not quantity of units).
 
 The clock advance succeeded after the deadline, but an explicit readback of a March 15 or March 16 sales-history record is still needed to confirm that post-deadline sales transactions were persisted.
+
+## Post-deadline sales-history persistence — live observation
+
+**PASS — observed in Google Colab.** Continued the `budget` scenario from simulated `2026-03-16` to `2026-03-17`. The clock operation reported daily sales and receipts processed in date order. Reading `get_sales_history("PAPER-A4", days=5)` returned an actual persisted sale row for `2026-03-16` with `units=0`. This is a valid zero-sale record because paper stock was exhausted. The deadline remained `2026-03-15`. Therefore creation of daily sales history **after** the planning deadline is verified, without claiming units were sold.
