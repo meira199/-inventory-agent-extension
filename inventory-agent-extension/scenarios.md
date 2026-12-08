@@ -86,3 +86,9 @@ Agent final answer observed:
 - The check `all(p["on_hand"] >= 0 for p in state["products"])` returned **True**.
 
 This verifies the observed zero floor and shortage recording for this run; sales beyond the March 15 planning deadline and the rolling demand estimate still require separate live checks.
+
+## Post-deadline clock continuation — observed December 8, 2026
+
+**Partial PASS — observed in live Colab.** Operator advanced the `budget` simulation from March 10 to March 16, one day beyond the March 15 planning deadline. The clock operation returned `Daily sales and due receipts were processed in date order`. Observed final values: `clock_date=2026-03-16`, `deadline=2026-03-15`, all inventory on-hand balances nonnegative, and **128** records in `recent_unmet` (count of unmet-demand event rows, not quantity of units).
+
+The clock advance succeeded after the deadline, but an explicit readback of a March 15 or March 16 sales-history record is still needed to confirm that post-deadline sales transactions were persisted.
