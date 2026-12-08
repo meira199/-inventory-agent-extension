@@ -115,3 +115,9 @@ These results come from operator-run Colab output and the agent's transcript. Mi
 ## Gradio browser reload / conversation persistence — live user verification
 
 **PASS — operator-verified in Google Colab.** The Gradio UI was launched with `share=False`. In analysis mode, the user asked `Show the current inventory date and paper stock.`; the agent replied that the simulated date was March 1, 2026, with 160 reams of `PAPER-A4` on hand and 0 on order. The operator recorded the `Current conversation ID`, refreshed the Gradio page, and confirmed **both** that the previous conversation messages were restored and the thread ID stayed the same. This is a manual browser acceptance check; no automated browser script ran.
+
+## Automated tests — rebuilt notebook and pytest run (December 8, 2026)
+
+**PASS for tests that executed, observed in Google Colab.** A fresh GitHub clone initially ran the offline acceptance checker with `exit code 0` and `OFFLINE EXTENSION CHECKS: PASS`. The first `pytest` collection failed because `src` was absent from `PYTHONPATH`; after setting `PYTHONPATH=<project>/src`, `pytest` completed with **67 passed, 21 skipped, 1 failed**, with the only failure detecting a stale generated notebook. The operator then ran `python scripts/build_colab.py` and `python scripts/build_colab.py --check`, both returned exit code `0`; the builder reported **52 cells, 24 code cells, cleared outputs, valid structure**. A final `python -m pytest -q` returned **68 passed, 21 skipped, 0 failed** in 21.91 seconds.
+
+**Limitations:** The 21 skipped integration tests have **not** been validated against a disposable PostgreSQL test database. The rebuilt notebook exists only in the operator's Colab checkout until it is uploaded/committed to GitHub; the GitHub repository's copy is not yet confirmed synchronized. The Supabase API reset problem remains open.
