@@ -75,3 +75,14 @@ Agent final answer observed:
 - Weekly stockout/unmet-demand / past-deadline / 90-day demand checks are not yet completely observed.
 - Seed reproducibility, prompt injection robustness and date-aware order coverage remain to be checked in the live environment.
 - Reset via Supabase RPC remains unverified and previously failed; use the direct DB reset workaround with caution until the database fix is confirmed.
+
+## Live stockout and unmet-demand check — December 8, 2026
+
+**PASS — observed in Google Colab against the student's Supabase inventory simulation.** After the combined cancellation run left the `budget` scenario on March 2, with the WEST paper order cancelled, the operator advanced the simulation by 8 days:
+
+- Clock after advance: `2026-03-10`.
+- `PAPER-A4` on-hand stock: **0 reams**.
+- `recent_unmet` included one `PAPER-A4` event for `2026-03-09`: requested **22**, sold **0**, unmet **22**.
+- The check `all(p["on_hand"] >= 0 for p in state["products"])` returned **True**.
+
+This verifies the observed zero floor and shortage recording for this run; sales beyond the March 15 planning deadline and the rolling demand estimate still require separate live checks.
