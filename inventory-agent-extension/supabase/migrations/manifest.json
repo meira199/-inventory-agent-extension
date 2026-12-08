@@ -1,0 +1,47 @@
+{
+  "project_id": "ilrufdetscepmtmewxkp",
+  "migrations": [
+    {
+      "version": "20261129212739",
+      "name": "inventory_stage1",
+      "file": "20261129212739_inventory_stage1.sql",
+      "sha256": "8badde874718f0a3dcc0ea92d9891d3ca8329b172107a119620899e98c5b34e4"
+    },
+    {
+      "version": "20261129212803",
+      "name": "inventory_rpc",
+      "file": "20261129212803_inventory_rpc.sql",
+      "sha256": "90094ae47a0a7cacc68168ae7b1ddc1e845110ea0e97859235f3bb40f19f5ee4"
+    },
+    {
+      "version": "20261129212817",
+      "name": "inventory_checkpoints",
+      "file": "20261129212817_inventory_checkpoints.sql",
+      "sha256": "4d22e29fbf85e5b3e6835bec4b8be07fae47741fb8b4b838ce6539ccf498b975"
+    },
+    {
+      "version": "20261129213108",
+      "name": "inventory_hardening",
+      "file": "20261129213108_inventory_hardening.sql",
+      "sha256": "79687803aa69ae937fd78a7cff52004571a08572e512e1305963a2929960abcc"
+    },
+    {
+      "version": "20261129213303",
+      "name": "inventory_integer_normalization",
+      "file": "20261129213303_inventory_integer_normalization.sql",
+      "sha256": "42d5be86d3f16f542ff63415fa1bcaa2dfd96982b34840376fd2cb1686dba8bf"
+    },
+    {
+      "version": "20261129213826",
+      "name": "inventory_stage1_ready",
+      "file": "20261129213826_inventory_stage1_ready.sql",
+      "sha256": "949d2ce48f59a164faf3047a2a2b02515dae6a8bc168a145a0f8c3dc00ea4391"
+    },
+    {
+      "version": "20261129222423",
+      "name": "inventory_stage2_tools",
+      "file": "20261129222423_inventory_stage2_tools.sql",
+      "sha256": "c4b333425e64aeac74d6ffcfee925deab8812fe2ba4dde001aa1411d6b67e529"
+    }
+  ]
+}

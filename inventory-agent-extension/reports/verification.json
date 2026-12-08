@@ -1,0 +1,214 @@
+{
+  "project_id": "ilrufdetscepmtmewxkp",
+  "migration_versions": [
+    "20261129212739",
+    "20261129212803",
+    "20261129212817",
+    "20261129213108",
+    "20261129213303",
+    "20261129213826"
+  ],
+  "sanity": {
+    "state": {
+      "spent": 0,
+      "budget": 20000,
+      "run_id": "addd6643-d582-4d66-9821-b367622c09b5",
+      "currency": "USD",
+      "deadline": "2026-03-15",
+      "reserved": 0,
+      "scenario": "disruption",
+      "singleton": true,
+      "clock_date": "2026-03-01"
+    },
+    "orders": 0,
+    "messages": 5,
+    "products": 12,
+    "decisions": 0,
+    "suppliers": 4,
+    "sales_rows": 2160,
+    "active_skus": [
+      "PAPER-A4"
+    ],
+    "demo_tables": 15,
+    "days_per_sku": {
+      "CLIP-MIX": 180,
+      "LABEL-A4": 180,
+      "PAPER-A4": 180,
+      "TAPE-CLR": 180,
+      "CHAIR-ERG": 180,
+      "FOLDER-A4": 180,
+      "PENS-BLUE": 180,
+      "TONER-BLK": 180,
+      "MARKER-BLK": 180,
+      "ENVELOPE-DL": 180,
+      "NOTEBOOK-A5": 180,
+      "STAPLER-STD": 180
+    },
+    "price_breaks": 4,
+    "invalid_indexes": 0,
+    "dual_source_skus": 6,
+    "public_rpc_count": 6,
+    "supplier_products": 18,
+    "checkpoint_versions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "rls_enabled_and_forced": true,
+    "unindexed_foreign_keys": 0,
+    "client_table_privilege_leaks": 0,
+    "admin_clock_service_executable": false,
+    "admin_reset_service_executable": false,
+    "public_rpcs_service_executable": true,
+    "client_function_privilege_leaks": 0,
+    "all_demo_functions_security_invoker": true
+  },
+  "transactional": [
+    {
+      "result": "PASS: fixture, invalid-order, pricing, idempotency, cap, deadline, reset, lifecycle and role assertions; all mutations rolled back"
+    }
+  ],
+  "concurrency_budget": [
+    {
+      "outcome": "rejected toner: shared budget exceeded"
+    },
+    {
+      "outcome": "accepted chairs"
+    }
+  ],
+  "concurrency_caps": [
+    {
+      "outcome": "accepted cap-a"
+    },
+    {
+      "outcome": "rejected cap-b: cumulative SKU cap exceeded"
+    }
+  ],
+  "security_advisors": {
+    "lints": [
+      {
+        "name": "anon_security_definer_function_executable",
+        "title": "Public Can Execute SECURITY DEFINER Function",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects `SECURITY DEFINER` functions that are callable without signing in. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if it is not meant to be public.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable",
+        "count": 1,
+        "findings": [
+          {
+            "detail": "Function `public.rls_auto_enable()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "rls_auto_enable",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-11-29T21:40:13.953Z"
+          }
+        ]
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects `SECURITY DEFINER` functions that are callable by signed-in users. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if signed-in users should not call it.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+        "count": 1,
+        "findings": [
+          {
+            "detail": "Function `public.rls_auto_enable()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "rls_auto_enable",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-11-29T21:40:13.953Z"
+          }
+        ]
+      }
+    ]
+  },
+  "performance_advisors": {
+    "lints": [
+      {
+        "name": "unused_index",
+        "title": "Unused Index",
+        "level": "INFO",
+        "facing": "EXTERNAL",
+        "categories": [
+          "PERFORMANCE"
+        ],
+        "description": "Detects if an index has never been used and may be a candidate for removal.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index",
+        "count": 2,
+        "findings": [
+          {
+            "detail": "Index \\`checkpoint_blobs_thread_id_idx\\` on table \\`inventory_checkpoints.checkpoint_blobs\\` has not been used",
+            "metadata": {
+              "name": "checkpoint_blobs",
+              "type": "table",
+              "schema": "inventory_checkpoints"
+            },
+            "observed_at": "2026-11-29T21:40:14.118Z"
+          },
+          {
+            "detail": "Index \\`checkpoint_writes_thread_id_idx\\` on table \\`inventory_checkpoints.checkpoint_writes\\` has not been used",
+            "metadata": {
+              "name": "checkpoint_writes",
+              "type": "table",
+              "schema": "inventory_checkpoints"
+            },
+            "observed_at": "2026-11-29T21:40:14.118Z"
+          }
+        ]
+      }
+    ]
+  },
+  "preexisting_event_trigger": [
+    {
+      "function_name": "rls_auto_enable()",
+      "result_type": "event_trigger",
+      "prosecdef": true
+    }
+  ],
+  "local_tests": {
+    "passed": 8,
+    "skipped": 1,
+    "skip_reason": "Live PostgresSaver reconnect test requires environment-only INVENTORY_CHECKPOINT_DSN; no credentials requested or retrieved.",
+    "verified": [
+      "Every pinned upstream MIGRATIONS entry matches frozen DDL",
+      "Verified wheel SHA256",
+      "Strict serializer roundtrip",
+      "Run-scoped thread configuration",
+      "Model RPC allowlist",
+      "Wrong-project rejection",
+      "Missing credential handling",
+      "Runtime never calls saver.setup()"
+    ]
+  },
+  "simulated_costs": {
+    "desk_combined": 620,
+    "desk_separate": 750,
+    "toner_100": 11430,
+    "chairs_50": 8580,
+    "tech_separate_total": 20010,
+    "tech_combined": 19980
+  }
+}

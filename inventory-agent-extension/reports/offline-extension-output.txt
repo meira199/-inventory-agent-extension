@@ -1,0 +1,5 @@
+BASELINE disruption plan: [('WEST', [180], '1033.00')]
+LATE RECEIPT: OK 2026-03-04 80
+LATE RECEIPT + $300 PLAN: [{'supplier_code': 'WEST', 'lines': [{'sku': 'PAPER-A4', 'quantity': 40, 'unit_price': '5.60', 'line_total': '224.00'}], 'merchandise': '224.00', 'ordering_fee': '25.00', 'shipping_fee': '35.00', 'total': '284.00', 'currency': 'USD', 'reservation_created': False, 'assumed_due_on': '2026-03-04'}] [] [{'sku': 'PAPER-A4', 'required_units': 100, 'quantity': 40, 'supplier_code': 'WEST', 'uncovered_target_units': 60, 'limited_by_budget_or_cap': True, 'supplier_evaluation': [{'supplier_code': 'NORTH', 'excluded_reason': 'Arrival after deadline', 'arrival': '2026-03-22'}, {'supplier_code': 'WEST', 'quantity': 40, 'incremental_cost': '284.00', 'arrival': '2026-03-04', 'lead_evidence': 'trusted effective availability'}], 'stockout_without_new_order': '2026-03-09', 'earliest_feasible_due_on': '2026-03-04', 'assumed_due_on': '2026-03-04', 'delivery_gaps': [{'start': '2026-03-11', 'end': '2026-03-11', 'unmet_units': '20'}], 'gap_before_selected_delivery': False, 'inevitable_gap_before_delivery': False}]
+BEYOND DEADLINE: 180
+OFFLINE EXTENSION CHECKS: PASS

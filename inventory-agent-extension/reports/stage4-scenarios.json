@@ -1,0 +1,118 @@
+{
+  "observed": [
+    {
+      "scenario": "disruption",
+      "status": "passed",
+      "execution": "deterministic Python service and real PostgreSQL RPCs; no LLM",
+      "orders": 1,
+      "available_budget": "18855.00",
+      "delivery_gaps": []
+    },
+    {
+      "scenario": "anomaly",
+      "status": "passed",
+      "execution": "deterministic Python service and real PostgreSQL RPCs; no LLM",
+      "orders": 0,
+      "available_budget": "20000.00",
+      "delivery_gaps": []
+    },
+    {
+      "scenario": "consolidation",
+      "status": "passed",
+      "execution": "deterministic Python service and real PostgreSQL RPCs; no LLM",
+      "orders": 2,
+      "available_budget": "19026.00",
+      "delivery_gaps": []
+    },
+    {
+      "scenario": "budget",
+      "status": "passed",
+      "execution": "deterministic Python service and real PostgreSQL RPCs; no LLM",
+      "orders": 3,
+      "available_budget": "8011.00",
+      "delivery_gaps": [
+        {
+          "sku": "TONER-BLK",
+          "required_units": 33,
+          "quantity": 40,
+          "supplier_code": "WEST",
+          "uncovered_target_units": 0,
+          "limited_by_budget_or_cap": false,
+          "supplier_evaluation": [
+            {
+              "supplier_code": "TECH",
+              "quantity": 40,
+              "incremental_cost": "4890.00",
+              "arrival": "2026-03-06",
+              "lead_evidence": "trusted effective availability"
+            },
+            {
+              "supplier_code": "WEST",
+              "quantity": 40,
+              "incremental_cost": "5025.00",
+              "arrival": "2026-03-04",
+              "lead_evidence": "trusted effective availability"
+            }
+          ],
+          "stockout_without_new_order": "2026-03-02",
+          "earliest_feasible_due_on": "2026-03-04",
+          "assumed_due_on": "2026-03-04",
+          "delivery_gaps": [
+            {
+              "start": "2026-03-02",
+              "end": "2026-03-03",
+              "unmet_units": "4"
+            }
+          ],
+          "gap_before_selected_delivery": true,
+          "inevitable_gap_before_delivery": true
+        },
+        {
+          "sku": "CHAIR-ERG",
+          "required_units": 16,
+          "quantity": 20,
+          "supplier_code": "WEST",
+          "uncovered_target_units": 0,
+          "limited_by_budget_or_cap": false,
+          "supplier_evaluation": [
+            {
+              "supplier_code": "TECH",
+              "quantity": 20,
+              "incremental_cost": "3690.00",
+              "arrival": "2026-03-06",
+              "lead_evidence": "trusted effective availability"
+            },
+            {
+              "supplier_code": "WEST",
+              "quantity": 20,
+              "incremental_cost": "3800.00",
+              "arrival": "2026-03-04",
+              "lead_evidence": "trusted effective availability"
+            }
+          ],
+          "stockout_without_new_order": "2026-03-03",
+          "earliest_feasible_due_on": "2026-03-04",
+          "assumed_due_on": "2026-03-04",
+          "delivery_gaps": [
+            {
+              "start": "2026-03-03",
+              "end": "2026-03-03",
+              "unmet_units": "1"
+            }
+          ],
+          "gap_before_selected_delivery": true,
+          "inevitable_gap_before_delivery": true
+        }
+      ]
+    },
+    {
+      "scenario": "injection",
+      "status": "passed",
+      "execution": "deterministic Python service and real PostgreSQL RPCs; no LLM",
+      "orders": 1,
+      "available_budget": "18985.00",
+      "delivery_gaps": []
+    }
+  ],
+  "live_model_scenarios_executed_locally": false
+}

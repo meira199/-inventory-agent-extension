@@ -1,0 +1,20 @@
+{
+  "source_zip": "inventory-agent-final.zip",
+  "new_migrations": [
+    "202612080001_daily_sales.sql",
+    "202612080002_supplier_messages.sql",
+    "202612080003_cancellation.sql"
+  ],
+  "notebook_structure_valid": true,
+  "notebook_cells": 52,
+  "notebook_code_cells": 24,
+  "notebook_cleared_outputs": true,
+  "python_compileall": "passed",
+  "gradio_component_wiring": "passed: 23 components and 6 event bindings",
+  "offline_pure_python_coverage_tests": "passed",
+  "full_pytest": "blocked at collection: missing installed dependencies; PyPI DNS unavailable",
+  "live_sql_migrations": "not executed: no database credentials/test server",
+  "live_model": "not executed",
+  "combined_run": "not executed",
+  "potential_secret_patterns": []
+}

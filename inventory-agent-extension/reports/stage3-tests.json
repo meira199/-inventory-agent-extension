@@ -1,0 +1,11 @@
+{
+  "python": "3.12.12",
+  "postgresql": "PostgreSQL 17.12",
+  "tests_run": 76,
+  "passed": 76,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [],
+  "integration_database": "explicitly configured disposable loopback database",
+  "credentials_logged": false
+}

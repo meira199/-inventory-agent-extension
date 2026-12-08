@@ -1,0 +1,253 @@
+{
+  "project_id": "ilrufdetscepmtmewxkp",
+  "notebook": "notebooks/inventory_agent_stage3.ipynb",
+  "notebook_sha256": "99aab2e6874d50030706aa4f616a0907e7e056b696a9c5651422d34f11df9f96",
+  "cells": 46,
+  "code_cells": 21,
+  "outputs_cleared": true,
+  "syntax_and_nbformat_valid": true,
+  "application_source_cells": 10,
+  "repository_sources": [
+    {
+      "source_file": "notebook_cells/00_setup.py",
+      "source_sha256": "ee5f49dca077e36edb9ddde912f7fa62587b427bfd06fe6a7fa27186c91e854f",
+      "tags": [
+        "dependency-setup"
+      ]
+    },
+    {
+      "repository_source_sha256": "7376e1d639caa1e231c5c7373e1595853e3c7589ac0871bad62d4b4bd4c6658c",
+      "source_file": "src/inventory_agent/arithmetic.py",
+      "source_sha256": "7376e1d639caa1e231c5c7373e1595853e3c7589ac0871bad62d4b4bd4c6658c",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "3274f13f3fc535c49c3705aa51b8de5b61909838f0538832665c15dd7c99a470",
+      "source_file": "src/inventory_agent/client.py",
+      "source_sha256": "3274f13f3fc535c49c3705aa51b8de5b61909838f0538832665c15dd7c99a470",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "e2f70e7af0e75f6f8126adedb947546904a4a4a83972a417414caaee3512944b",
+      "source_file": "src/inventory_agent/engine.py",
+      "source_sha256": "80e03b506ca4f8d0d6b7f60bbff3ad17393059d9320ee7bee06030c3042beed0",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "26f996e000063cbdd2ccc67507adad0ccc989b0ac1f584ead050f19b25bb1218",
+      "source_file": "src/inventory_agent/service.py",
+      "source_sha256": "83caeefd5971316b36a70caae3b1da4b330690df2a726ddd7205230a436b72d0",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "c8d59ff60479f28a820957b4c79c2288091ac0d4d39c52f864a0c7fd9bd59e2b",
+      "source_file": "src/inventory_agent/tools.py",
+      "source_sha256": "b524e24bba7242de47810cfb03d8513bc29e37f1861467cd65550d34cefd8a77",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "7f61f32b8336b9bdb7ea1934a970d5b6cdaeb4bbd0192d1f1fed824fca0abca1",
+      "source_file": "src/inventory_agent/notebook.py",
+      "source_sha256": "fdbfe4b9d8fc65e3fc871ca6de0512b83680d8fc202273f7a68b8dc3903cd632",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "5a47793579cf2c266b9d5295531f401b61aa4b3d2c3ad7dca03db56ce362f730",
+      "source_file": "src/inventory_agent/agent.py",
+      "source_sha256": "d28c6cbc5f7c5a283d8c91fb090fda6a36c5a2ef4abec26594d2f8d0c5f8bbfd",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "9c6519f13c0b8055bc8077ac20d0985a7e70ac6fb3d0857a2720ecda26a602f5",
+      "source_file": "src/inventory_agent/persistence.py",
+      "source_sha256": "99c30ef4961bc6887646a75ded5cec52585dc0c635809d3b1e448f884d5b83e7",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "8455f28c72b0d1e094b632d755e095f64bdcd2be7a77ecf388f095f2f1098508",
+      "source_file": "src/inventory_agent/graph_session.py",
+      "source_sha256": "7e9418b575d1814a9f39110db8abe58c006e0878f1605f3baa89aa7857253aa0",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "2f46be385cf318a837d245eb39a24fb72e47079e9dbc9bb66b21d02c6bf06948",
+      "source_file": "src/inventory_agent/scenarios.py",
+      "source_sha256": "34193cab6f7fca71fd342a36f317336b5cfc586d340ab32958a148627133a169",
+      "tags": [
+        "application-source"
+      ]
+    },
+    {
+      "repository_source_sha256": "7d5a331724e9d4c57887998363eabc8e36b4aead625fce5bf522b4ccec69cb8f",
+      "source_file": "notebook_cells/10_connect.py",
+      "source_sha256": "7d5a331724e9d4c57887998363eabc8e36b4aead625fce5bf522b4ccec69cb8f",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "41766c26390f040154a4fdf8ce8b35a7dab276030544926e60b58d0ccacb6eb6",
+      "source_file": "notebook_cells/20_choose_thread.py",
+      "source_sha256": "41766c26390f040154a4fdf8ce8b35a7dab276030544926e60b58d0ccacb6eb6",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "7dc87e6d223cfa3614f099643f5eb75eb5238d9ab9c741ae96ad06d487474ec4",
+      "source_file": "notebook_cells/30_reset_scenario.py",
+      "source_sha256": "7dc87e6d223cfa3614f099643f5eb75eb5238d9ab9c741ae96ad06d487474ec4",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "edb423533bf5e851d1ad83cac1fa814e6b18a03f327ea712efeb8b24229dfc13",
+      "source_file": "notebook_cells/40_run_scenario.py",
+      "source_sha256": "edb423533bf5e851d1ad83cac1fa814e6b18a03f327ea712efeb8b24229dfc13",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "fc2663d214c4ceeee9e7461b1e63ad9ba51a44a0b006b0c6ebc56525a1ae1eba",
+      "source_file": "notebook_cells/50_outcome_checks.py",
+      "source_sha256": "fc2663d214c4ceeee9e7461b1e63ad9ba51a44a0b006b0c6ebc56525a1ae1eba",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "ca86d61ee2151bf9c3f6730a73ca2573f79fc78ec44cfa55f8f1cd024deb38ab",
+      "source_file": "notebook_cells/60_follow_up.py",
+      "source_sha256": "ca86d61ee2151bf9c3f6730a73ca2573f79fc78ec44cfa55f8f1cd024deb38ab",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "1c041d107fd3c3801e8b400ef359b8eab2f0833654784ada9dc67314f676fd53",
+      "source_file": "notebook_cells/70_advance_clock.py",
+      "source_sha256": "1c041d107fd3c3801e8b400ef359b8eab2f0833654784ada9dc67314f676fd53",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "a39b195915ca180b3b0adaf9fb13ecc95b001aab1970403c08db6e0f3adbed9d",
+      "source_file": "notebook_cells/80_receive_due.py",
+      "source_sha256": "a39b195915ca180b3b0adaf9fb13ecc95b001aab1970403c08db6e0f3adbed9d",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "b2e668b344296dede0657b6d99d629025fa049915c93a01f815d3467393190f9",
+      "source_file": "notebook_cells/85_all_scenarios.py",
+      "source_sha256": "b2e668b344296dede0657b6d99d629025fa049915c93a01f815d3467393190f9",
+      "tags": [
+        "notebook-operation"
+      ]
+    },
+    {
+      "repository_source_sha256": "b72824a8843eaa4db5c6a50fcd39069d436815ff4e8c4a66a9362c8cfbac476a",
+      "source_file": "notebook_cells/90_close.py",
+      "source_sha256": "b72824a8843eaa4db5c6a50fcd39069d436815ff4e8c4a66a9362c8cfbac476a",
+      "tags": [
+        "notebook-operation"
+      ]
+    }
+  ],
+  "graph": [
+    "START -> agent",
+    "agent -> tools_condition -> tools or END",
+    "tools -> agent"
+  ],
+  "model_tools": 13,
+  "recursion_limit": 30,
+  "live_model_calls_during_local_tests": 0,
+  "model_compatibility": {
+    "selection": "OPENAI_MODEL Colab Secret; no fallback",
+    "gpt-6-luna": {
+      "reasoning_effort": "none",
+      "applies_to": [
+        "capability probe",
+        "normal agent calls"
+      ]
+    },
+    "other_models": "reasoning_effort omitted",
+    "sampling_parameters": "omitted"
+  },
+  "user_reported_live_verification": {
+    "reported_on": "2026-12-01",
+    "source": "user",
+    "five_colab_secrets_and_connections_verified": true,
+    "session_pooler_port": 5432,
+    "sslmode": "require",
+    "model": "gpt-6-luna",
+    "api": "Chat Completions",
+    "tool_calling_succeeded": true,
+    "reasoning_effort": "none"
+  },
+  "latest_user_report": {
+    "stage3_live_initialization_successful": true,
+    "verified_components": [
+      "OpenAI tool calling",
+      "Supabase inventory retrieval",
+      "PostgreSQL checkpoint initialization"
+    ],
+    "supabase_options_fix": "Public synchronous ClientOptions imported directly from supabase",
+    "postgres_authentication_resolution": "Corrected Colab Secret; no database code change required"
+  },
+  "tests": {
+    "python": "3.12.12",
+    "postgresql": "PostgreSQL 17.12",
+    "tests_run": 76,
+    "passed": 76,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "integration_database": "explicitly configured disposable loopback database",
+    "credentials_logged": false
+  },
+  "validated": [
+    "Notebook is generated from readable matching Python sources; no checkout imports at runtime",
+    "Isolated python -I process executes the actual inline graph with a scripted model",
+    "Real PostgreSQL graph reconnection restores messages, reuses the saved order and preserves old checkpoints after reset",
+    "Analysis-only order blocking, stable keys, unknown-write readback and no automatic abandoned-write replay",
+    "Exact excluded sales IDs and evidence-backed lead overrides are recorded in audit notes",
+    "Mocked real-SDK requests verify gpt-6-luna reasoning_effort=none in probe and regular calls, omission for other models, and no sampling parameters",
+    "Pinned dependencies and pre-applied checkpoint version contract are checked without runtime DDL"
+  ],
+  "no_supabase_schema_or_fixture_change_for_stage3": true,
+  "live_execution_still_required": [
+    "Rerun regenerated definitions and connection validation with the already verified Colab Secrets",
+    "All five live-model scenario transcripts and acceptance reports",
+    "Colab runtime restart with the same saved thread ID",
+    "Explicit notebook clock advancement, receipt and connection cleanup cells"
+  ],
+  "limitations": [
+    "Scripted/mocked tests do not establish untested live model reasoning quality",
+    "Outcome checks verify constraints and audit behavior, not a global optimum or absence of delivery gaps",
+    "An external write and its graph checkpoint are not a single distributed transaction; unknown outcomes require readback with stable keys"
+  ],
+  "credentials_displayed": false
+}

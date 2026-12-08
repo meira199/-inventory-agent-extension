@@ -1,0 +1,157 @@
+{
+  "project_id": "ilrufdetscepmtmewxkp",
+  "migration_versions": [
+    "20261129212739",
+    "20261129212803",
+    "20261129212817",
+    "20261129213108",
+    "20261129213303",
+    "20261129213826",
+    "20261129222423"
+  ],
+  "new_migration": "20261129222423_inventory_stage2_tools.sql",
+  "model_tool_count": 13,
+  "notebook_utilities": [
+    "reset_scenario",
+    "receive_due"
+  ],
+  "llm_added": false,
+  "live_verification": {
+    "state": {
+      "spent": 0,
+      "budget": 20000,
+      "run_id": "addd6643-d582-4d66-9821-b367622c09b5",
+      "currency": "USD",
+      "deadline": "2026-03-15",
+      "reserved": 0,
+      "scenario": "disruption",
+      "singleton": true,
+      "clock_date": "2026-03-01"
+    },
+    "orders": 0,
+    "decisions": 0,
+    "sales_rows": 2160,
+    "public_rpcs": [
+      {
+        "name": "inventory_create_draft",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      },
+      {
+        "name": "inventory_get_messages",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      },
+      {
+        "name": "inventory_get_sales",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      },
+      {
+        "name": "inventory_get_state",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      },
+      {
+        "name": "inventory_log_decision",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      },
+      {
+        "name": "inventory_receive_due",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      },
+      {
+        "name": "inventory_reset_scenario",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      },
+      {
+        "name": "inventory_send_order",
+        "anon_execute": false,
+        "service_execute": true,
+        "security_invoker": true,
+        "authenticated_execute": false
+      }
+    ],
+    "project_demo_tables": 15,
+    "rls_enabled_and_forced": true
+  },
+  "security_advisors": {
+    "lints": [
+      {
+        "name": "anon_security_definer_function_executable",
+        "title": "Public Can Execute SECURITY DEFINER Function",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects `SECURITY DEFINER` functions that are callable without signing in. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if it is not meant to be public.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable",
+        "count": 1,
+        "findings": [
+          {
+            "detail": "Function `public.rls_auto_enable()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "rls_auto_enable",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-11-29T22:25:47.245Z"
+          }
+        ]
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects `SECURITY DEFINER` functions that are callable by signed-in users. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if signed-in users should not call it.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+        "count": 1,
+        "findings": [
+          {
+            "detail": "Function `public.rls_auto_enable()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "rls_auto_enable",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-11-29T22:25:47.245Z"
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "No environment Supabase HTTP key or production checkpoint DSN was configured. The SDK RPC boundary is mocked; real SQL RPCs and checkpoint reconnects are tested against an explicitly configured disposable local PostgreSQL database.",
+    "The urgency-first planner is a deterministic heuristic, not a global optimum.",
+    "Excluding an annotated daily aggregate removes ordinary sales too; the denominator remains 90.",
+    "Lead overrides recognize only the supplied stage 1 availability evidence and affect analysis only."
+  ],
+  "live_demo_reset": false,
+  "credentials_displayed": false
+}
